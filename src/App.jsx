@@ -1,0 +1,42 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import { ToastProvider } from './context/ToastContext';
+import ProtectedRoute from './components/ProtectedRoute';
+import LoginPage from './pages/LoginPage';
+import SignUpPage from './pages/SignUpPage';
+import WorkspaceLayout from './pages/WorkspaceLayout';
+import DashboardPage from './pages/DashboardPage';
+import NoteEditorPage from './pages/NoteEditorPage';
+import WorldViewPage from './pages/WorldViewPage';
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/signup" element={<SignUpPage />} />
+
+              <Route element={<ProtectedRoute />}>
+                <Route element={<WorkspaceLayout />}>
+                  <Route path="/" element={<DashboardPage filter="all" />} />
+                  <Route path="/pinned" element={<DashboardPage filter="pinned" />} />
+                  <Route path="/reminders" element={<DashboardPage filter="reminders" />} />
+                  <Route path="/flowcharts" element={<DashboardPage filter="canvas" />} />
+                  <Route path="/diagrams" element={<DashboardPage filter="mermaid" />} />
+                  <Route path="/world" element={<WorldViewPage />} />
+                  <Route path="/notes/:id" element={<NoteEditorPage />} />
+                </Route>
+              </Route>
+
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </ToastProvider>
+    </ThemeProvider>
+  );
+}
