@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
 import SetupBanner from '../components/SetupBanner';
+import PasswordInput from '../components/PasswordInput';
 
 const RetroCityScene = lazy(() => import('../components/RetroCityScene'));
 
@@ -157,15 +158,13 @@ export default function SignUpPage() {
                   >
                     Password
                   </label>
-                  <input
+                  <PasswordInput
                     id="signup-password"
-                    type="password"
                     autoComplete="new-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 6 characters"
                     disabled={!isConfigured || submitting}
-                    className="w-full rounded-xl border-2 border-[#13172b] bg-white px-3.5 py-2.5 text-sm font-medium text-[#13172b] placeholder-slate-400 focus:bg-[#cffafe]/40 focus:outline-none disabled:opacity-60 dark:border-[#2e3866] dark:bg-[#13172b] dark:text-[#fbf5e8] dark:focus:border-[#22d3ee]"
                   />
                 </div>
 
@@ -176,15 +175,13 @@ export default function SignUpPage() {
                   >
                     Confirm Password
                   </label>
-                  <input
+                  <PasswordInput
                     id="signup-confirm"
-                    type="password"
                     autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter your password"
                     disabled={!isConfigured || submitting}
-                    className="w-full rounded-xl border-2 border-[#13172b] bg-white px-3.5 py-2.5 text-sm font-medium text-[#13172b] placeholder-slate-400 focus:bg-[#cffafe]/40 focus:outline-none disabled:opacity-60 dark:border-[#2e3866] dark:bg-[#13172b] dark:text-[#fbf5e8] dark:focus:border-[#22d3ee]"
                   />
                 </div>
 
